@@ -1,0 +1,92 @@
+---
+import Button from "./shadcn/Button.astro";
+---
+
+<section id="problema" class="py-24 px-4 bg-gradient-to-b from-background to-card">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Problema -->
+      <div class="order-2 lg:order-1">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+          Crear una web era
+          <span class="text-red-500"> un dolor de cabeza</span>
+        </h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 p-4 rounded-lg bg-red-500/5 border border-red-500/20">
+            <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m15 9-6 6"/>
+                <path d="m9 9 6 6"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-1">Lento y costoso</h3>
+              <p class="text-sm text-muted-foreground">Semanas o meses de desarrollo, miles de dólares en desarrolladores y diseñadores.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 p-4 rounded-lg bg-red-500/5 border border-red-500/20">
+            <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-1">Complejo técnicamente</h3>
+              <p class="text-sm text-muted-foreground">Necesitabas saber código, usar plantillas limitantes o contratar profesionales.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 p-4 rounded-lg bg-red-500/5 border border-red-500/20">
+            <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                <path d="M21 3v5h-5"/>
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                <path d="M8 16H3v5"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-1">Difícil de mantener</h3>
+              <p class="text-sm text-muted-foreground">Actualizaciones, cambios y errores que requerían conocimientos técnicos constantes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solución -->
+      <div class="order-1 lg:order-2">
+        <div class="relative">
+          <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 blur-[100px] rounded-full"></div>
+          <div class="relative glass rounded-2xl p-8 border border-border/50">
+            <div class="text-center mb-6">
+              <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-accent mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v4"/>
+                  <path d="M12 18v4"/>
+                  <path d="m4.93 4.93 2.83 2.83"/>
+                  <path d="m16.24 16.24 2.83 2.83"/>
+                  <path d="M2 12h4"/>
+                  <path d="M18 12h4"/>
+                  <path d="m4.93 19.07 2.83-2.83"/>
+                  <path d="m16.24 7.76 2.83-2.83"/>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gradient">Ahora con IA</h3>
+            </div>
+            <p class="text-center text-muted-foreground mb-6">
+              La inteligencia artificial ha cambiado las reglas del juego. Ya no necesitas ser desarrollador ni esperar semanas.
+            </p>
+            <div class="flex justify-center">
+              <Button variant="glow" href="#features">
+                Descubrir cómo
+                <svg xmlns="http://www.w3.org/2000/svg" class="ml-2 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

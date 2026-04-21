@@ -1,0 +1,126 @@
+---
+import Card from "./shadcn/Card.astro";
+import Badge from "./shadcn/Badge.astro";
+import Button from "./shadcn/Button.astro";
+
+const plans = [
+  {
+    name: "Gratuitо",
+    price: "0",
+    description: "Perfecto para probar y empezar",
+    features: [
+      "1 sitio web",
+      "Diseño básico",
+      "1 página",
+      "Subdominio webai.com",
+      "Soporte por email"
+    ],
+    cta: "Comenzar gratis",
+    variant: "outline" as const
+  },
+  {
+    name: "Pro",
+    price: "19",
+    description: "Para profesionales y negocios",
+    popular: true,
+    features: [
+      "Sitios ilimitados",
+      "Diseño premium",
+      "Páginas ilimitadas",
+      "Dominio propio",
+      "SEO avanzado",
+      "E-commerce básico",
+      "SSL gratuito",
+      "Soporte prioritario"
+    ],
+    cta: "Comenzar Trial",
+    variant: "glow" as const
+  },
+  {
+    name: "Business",
+    price: "49",
+    description: "Para empresas y Agencies",
+    features: [
+      "Todo en Pro",
+      "E-commerce completo",
+      "Gestión de inventario",
+      "Multi-usuarios",
+      "API access",
+      " analytics avanzado",
+      "Custom branding",
+      "Soporte 24/7"
+    ],
+    cta: "Contactar ventas",
+    variant: "outline" as const
+  }
+];
+---
+
+<section id="pricing" class="py-24 px-4 bg-gradient-to-b from-card to-background">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <Badge variant="default" class="mb-4">Precios</Badge>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+        Empieza gratis,
+        <span class="text-gradient"> escala cuando quieras</span>
+      </h2>
+      <p class="text-muted-foreground text-lg max-w-2xl mx-auto">
+        Sin tarjetas de crédito. Sin compromisos. El plan gratuito tiene todo lo necesario para comenzar.
+      </p>
+    </div>
+
+    <!-- Pricing cards -->
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+      {plans.map((plan) => (
+        <Card class:list={[
+          "relative overflow-hidden group",
+          plan.popular && "border-primary/50 glow-accent"
+        ]}>
+          {plan.popular && (
+            <div class="absolute top-0 right-0">
+              <Badge variant="default" class="rounded-br-lg rounded-tl-lg rounded-tr-none">
+                Más popular
+              </Badge>
+            </div>
+          )}
+          
+          <div class="relative p-6 sm:p-8">
+            <!-- Plan name -->
+            <h3 class="text-xl font-semibold mb-2">{plan.name}</h3>
+            <p class="text-sm text-muted-foreground mb-4">{plan.description}</p>
+            
+            <!-- Price -->
+            <div class="mb-6">
+              <span class="text-4xl sm:text-5xl font-bold">${plan.price}</span>
+              <span class="text-muted-foreground">/mes</span>
+            </div>
+            
+            <!-- Features -->
+            <ul class="space-y-3 mb-8">
+              {plan.features.map((feature) => (
+                <li class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                  <span class="text-sm">{feature}</span>
+                </li>
+              ))}
+            </ul>
+            
+            <!-- CTA -->
+            <Button variant={plan.variant} class="w-full" href="#">
+              {plan.cta}
+            </Button>
+          </div>
+        </Card>
+      ))}
+    </div>
+
+    <!-- Bottom note -->
+    <p class="text-center text-sm text-muted-foreground mt-8">
+      Todos los planes incluyen SSL gratuito y CDN global. 
+      <a href="#" class="text-primary hover:underline">Ver comparación completa</a>
+    </p>
+  </div>
+</section>

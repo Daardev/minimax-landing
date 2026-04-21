@@ -1,0 +1,22 @@
+---
+interface Props {
+  class?: string;
+  variant?: "default" | "secondary" | "destructive" | "outline" | "none";
+}
+
+const { class: className, variant = "default" } = Astro.props;
+
+const variants = {
+  default: "bg-primary/10 text-primary border-primary/20",
+  secondary: "bg-secondary/10 text-secondary-foreground border-secondary/20",
+  destructive: "bg-destructive/10 text-destructive border-destructive/20",
+  outline: "bg-transparent text-muted-foreground border-border",
+  none: ""
+};
+
+const baseStyles = "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors";
+---
+
+<span class:={[baseStyles, variant !== "none" && variants[variant], className]}>
+  <slot />
+</span>

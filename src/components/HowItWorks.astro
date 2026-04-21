@@ -1,0 +1,83 @@
+---
+import Badge from "./shadcn/Badge.astro";
+
+const steps = [
+  {
+    number: "01",
+    title: "Describe tu idea",
+    description: "Cuéntanos qué tipo de sitio web necesitas. Para qué sirve, tu sector, tu marca y tus objetivos.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`
+  },
+  {
+    number: "02", 
+    title: "La IA genera tu sitio",
+    description: "En segundos, nuestra IA crea un sitio web completo con diseño profesional, contenido relevante y optimización básica.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>`
+  },
+  {
+    number: "03",
+    title: "Publica y vende",
+    description: "Edita lo que quieras visualmente y publica con un clic. Tu sitio online y listo para generar negocio.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>`
+  }
+];
+---
+
+<section id="how-it-works" class="py-24 px-4 bg-gradient-to-b from-card to-background">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <Badge variant="default" class="mb-4">Cómo funciona</Badge>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+        De cero a online
+        <span class="text-gradient"> en 3 pasos</span>
+      </h2>
+      <p class="text-muted-foreground text-lg max-w-2xl mx-auto">
+        Sin conocimientos técnicos. Sin esperar semanas. Solo describe tu visión y nosotros hacemos el resto.
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="relative">
+      <!-- Connecting line -->
+      <div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-primary/50 via-accent/50 to-primary/50 -translate-y-1/2"></div>
+      
+      <div class="grid lg:grid-cols-3 gap-8">
+        {steps.map((step, index) => (
+          <div class="relative">
+            <!-- Number badge -->
+            <div class="lg:absolute -top-4 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-2xl font-bold shadow-lg glow">
+              {step.number}
+            </div>
+            
+            <!-- Card -->
+            <div class="glass rounded-2xl p-8 pt-16 lg:pt-8 border border-border/50 text-center group hover:border-primary/50 transition-all duration-300">
+              <!-- Icon for mobile -->
+              <div class="lg:hidden w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center" set:html={step.icon}></div>
+              
+              <h3 class="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
+                {step.title}
+              </h3>
+              <p class="text-muted-foreground">
+                {step.description}
+              </p>
+            </div>
+            
+            <!-- Icon for desktop -->
+            <div class="hidden lg:block absolute -bottom-4 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-card border-2 border-primary/30 flex items-center justify-center z-10" set:html={step.icon}></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-16">
+      <a href="#pricing" class="inline-flex items-center justify-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium">
+        ¿_LISTO para empezar?
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
